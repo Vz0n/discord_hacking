@@ -79,7 +79,7 @@ function embedScriptTag(payload) {
 
 function fixCrossLinks(html) {
   // add trailing slash to internal cross-writeup links so GitHub Pages serves the prerendered files
-  return html.replace(/href="(\/c\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)"/g, '$1/" href="$2/"')
+  return html.replace(/href="(\/c\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)"/g, 'href="$1/"')
 }
 
 function metaBlock({ title, description, path, type, jsonLd, embedPayload }) {
@@ -187,7 +187,7 @@ for (const cat of content.categories) {
       path: catPath,
       type: 'website',
       bodyHtml: `<a class="back" href="/">← Go back</a>
-    <div class="prose readme">${cat.readmeHtml}</div>
+    <div class="prose readme">${fixCrossLinks(cat.readmeHtml)}</div>
     <h2 class="list-title">${cat.writeups.length} writeups</h2>
     <div class="writeup-list">
         ${items}
