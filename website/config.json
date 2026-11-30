@@ -1,8 +1,8 @@
 {
-  "_comment": "summaries: category -> home-card text; names: slug -> display name; titles: category/slug -> fallback title when the md has no \"## \" title; iconOverrides: slug -> icon URL (fetch skips web sources for these slugs). Videos: no config — <slug>N.* video files (e.g. koya4.mp4) in the category assets/ are sorted naturally and wired to the writeup's GitHub user-attachments embeds in document order. siteUrl: custom domain base (e.g. https://example.com) — enables canonical URLs, og:url and sitemap.xml when set. meta: siteName = suffix for page titles / embed headings; description = home meta description (SEO only, not visible).",
+  "_comment": "summaries: category -> home-card text; categoryNames: category -> display name shown everywhere (home cards, category page titles, back links, Discord embeds), defaults to the id with underscores as spaces; names: slug -> display name; titles: category/slug -> fallback title when the md has no \"## \" title; iconOverrides: slug -> icon URL (fetch skips web sources for these slugs). Videos: no config — <slug>N.* video files (e.g. koya4.mp4) in the category assets/ are sorted naturally and wired to the writeup's GitHub user-attachments embeds in document order. siteUrl: custom domain base (e.g. https://example.com) — enables canonical URLs, og:url and sitemap.xml when set. meta: siteName = suffix for page titles / embed headings; description = home meta description (SEO only, not visible).",
   "summaries": {
     "account_takeover": "Bugs that let an attacker take over someone's account — sometimes with nothing more than a clicked link.",
-    "bac": "Broken Access Control: apps that fail to check you're allowed to touch a resource, like sending messages to channels you can't write to from the dashboard.",
+    "bac": "Apps that fail to check you're allowed to touch a resource, like sending messages to channels you can't write to from the dashboard.",
     "broken_authentication": "Missing or bypassable authentication checks — getting an identity without the credentials that should be required for it.",
     "code_injection": "Injecting code or commands (shell injection, unsafe deserialization, ...) to get execution as the user running the app.",
     "content_injection": "Injecting things like JavaScript, HTML, or CSS into web pages or other stuff.",
@@ -12,7 +12,12 @@
     "path_cancel": "User input embedded into request URIs: dot segments cancel and rewrite the path before it reaches the Discord API, turning benign features into arbitrary API calls.",
     "prototype_pollution": "Polluting JavaScript object prototypes (`__proto__`) to make apps behave in ways their developers never wrote.",
     "query_injection": "Injecting SQL/NoSQL operators into database queries to extract data or flip boolean logic.",
-    "ssrf": "Server-Side Request Forgery: making the server send requests to internal services it was never supposed to reach."
+    "ssrf": "Making the server send requests to internal services it was never supposed to reach."
+  },
+  "categoryNames": {
+    "bac": "broken access control",
+    "ssrf": "server side request forgery",
+    "cves": "outdated software"
   },
   "names": {
     "appy": "Appy",

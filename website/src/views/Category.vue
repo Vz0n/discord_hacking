@@ -19,7 +19,7 @@ watchEffect(() => {
 <template>
   <NotFound v-if="!cat" />
   <template v-else>
-    <router-link to="/" class="back">← Go back</router-link>
+    <router-link to="/" class="back">← home</router-link>
     <div class="prose readme" v-html="cat.readmeHtml"></div>
     <h2 class="list-title">{{ cat.writeups.length }} cases</h2>
     <div class="writeup-list">

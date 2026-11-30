@@ -84,12 +84,14 @@ const catSet = new Set(categories)
 let summaries = {}
 let names = {}
 let titles = {}
+let categoryNames = {}
 let metaCfg = { siteName: "Vz0n's Discord Bug Hunting", description: 'Security writeups: bugs found across the Discord ecosystem — bots, dashboards and apps.' }
 try {
   const cfg = JSON.parse(fs.readFileSync(path.join(siteDir, 'config.json'), 'utf8'))
   summaries = cfg.summaries || {}
   names = cfg.names || {}
   titles = cfg.titles || {}
+  categoryNames = cfg.categoryNames || {}
   if (cfg.meta) metaCfg = cfg.meta
 } catch (e) {
   warn(`could not load config.json: ${String(e).slice(0, 100)}`)
@@ -337,7 +339,7 @@ const catData = categories.map((cat) => {
   totalWriteups += writeups.length
   return {
     id: cat,
-    name: cat.replace(/_/g, ' '),
+    name: categoryNames[cat] || cat.replace(/_/g, ' '),
     intro: summaries[cat] || readmeIntro,
     readmeHtml,
     writeups
