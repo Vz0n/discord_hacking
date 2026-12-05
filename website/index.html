@@ -6,6 +6,13 @@
     <link rel="icon" href="/favicon.ico" />
     <title>Discord Ecosystem Hacking</title>
     <meta name="description" content="Security writeups: bugs found across the Discord ecosystem — bots, dashboards and apps." />
+    <script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark'
+      } catch {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    </script>
   </head>
   <body>
     <div id="app"></div>

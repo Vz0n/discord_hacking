@@ -1,12 +1,35 @@
 :root {
+  color-scheme: dark;
   --bg: #0e0e13;
   --bg-2: #16161d;
   --bg-3: #1d1d26;
+  --code-bg: #101018;
   --border: #2a2a35;
   --text: #e8e8ee;
   --muted: #9a9aa8;
   --accent: #8014c2;
   --accent-text: #a855f7;
+  --header-bg: rgba(14, 14, 19, 0.9);
+  --shadow: rgba(0, 0, 0, 0.45);
+  --good: #7ee2a8;
+  --good-border: rgba(126, 226, 168, 0.3);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f6f6f9;
+  --bg-2: #ffffff;
+  --bg-3: #ededf3;
+  --code-bg: #f1f1f6;
+  --border: #d9d9e3;
+  --text: #1b1b24;
+  --muted: #5d5d6d;
+  --accent: #8014c2;
+  --accent-text: #7414b5;
+  --header-bg: rgba(246, 246, 249, 0.9);
+  --shadow: rgba(20, 20, 40, 0.14);
+  --good: #1f7a4d;
+  --good-border: rgba(31, 122, 77, 0.3);
 }
 
 * {
@@ -51,7 +74,7 @@ a:hover {
 
 .site-header {
   border-bottom: 1px solid var(--border);
-  background: rgba(14, 14, 19, 0.9);
+  background: var(--header-bg);
   backdrop-filter: blur(8px);
   position: sticky;
   top: 0;
@@ -84,6 +107,27 @@ a:hover {
 }
 
 .site-header nav a:hover {
+  color: var(--text);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  flex-shrink: 0;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
   color: var(--text);
 }
 
@@ -127,7 +171,7 @@ a:hover {
   background: var(--bg-2);
   border: 1px solid var(--border);
   border-radius: 10px;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 14px 34px var(--shadow);
   max-height: min(420px, 60vh);
   overflow-y: auto;
   z-index: 30;
@@ -293,8 +337,8 @@ main.container {
 }
 
 .chip-fixed {
-  color: #7ee2a8;
-  border-color: rgba(126, 226, 168, 0.3);
+  color: var(--good);
+  border-color: var(--good-border);
 }
 
 .chip-link {
@@ -451,8 +495,8 @@ main.container {
 }
 
 .w-copy.copied {
-  color: #7ee2a8;
-  border-color: rgba(126, 226, 168, 0.3);
+  color: var(--good);
+  border-color: var(--good-border);
 }
 
 .w-title {
@@ -487,7 +531,7 @@ main.container {
 }
 
 .prose pre {
-  background: #101018;
+  background: var(--code-bg);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 14px;
@@ -504,7 +548,7 @@ main.container {
 /* --- terminal-style code blocks --- */
 
 .code-term {
-  background: #101018;
+  background: var(--code-bg);
   border: 1px solid var(--border);
   border-radius: 8px;
   overflow: hidden;
@@ -666,7 +710,8 @@ main.container {
   .brand {
     order: 1;
   }
-  .site-header nav {
+  .site-header nav,
+  .theme-toggle {
     order: 2;
   }
   .search {

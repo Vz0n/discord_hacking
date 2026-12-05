@@ -1,6 +1,7 @@
 <script setup>
 import { useRouter } from 'vue-router'
 import SearchBar from './components/SearchBar.vue'
+import ThemeToggle from './components/ThemeToggle.vue'
 
 const router = useRouter()
 
@@ -21,6 +22,7 @@ function onClick(e) {
       <div class="container header-inner">
         <router-link to="/" class="brand">discord_hacking</router-link>
         <SearchBar />
+        <ThemeToggle />
         <nav>
           <a href="https://github.com/Vz0n/discord_hacking" target="_blank" rel="noopener">GitHub</a>
         </nav>
