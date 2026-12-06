@@ -78,18 +78,9 @@ export const webhookInfoCallback: ChatInputAppCommandCallback = async (ctx) => {
 }
 ```
 
-The `getWebhook` and `getWebhookInfoEmbed` functions just creates embeds with the information of the webhook, while the `getWebhookUrlEmbed` creates an embed containing the full webhook URL (with the token) if `show-url` is true. I noticed that the functions that handle the two buttons created by this command have this two checks:
+The `getWebhook` and `getWebhookInfoEmbed` functions just creates embeds with the information of the webhook, while the `getWebhookUrlEmbed` creates an embed containing the full webhook URL (including the token) if `show-url` is true. I noticed that the functions that handle the two buttons created by this command have this two checks:
 
 ```ts - packages/bot-rw/src/commands/webhooks/webhookInfo.ts
-// Don't allow cross guild webhook references
-if (!webhook.guild_id || webhook.guild_id !== guildId) {
-    await ctx.reply({
-      content: "This webhook belongs to a different server.",
-      ephemeral: true,
-    });
-    return;
-}
-
 // Don't allow using the command in DM
 if (!guildId) {
     await ctx.reply({
@@ -98,9 +89,18 @@ if (!guildId) {
     });
     return;
 }
+
+// Don't allow cross guild webhook references
+if (!webhook.guild_id || webhook.guild_id !== guildId) {
+    await ctx.reply({
+      content: "This webhook belongs to a different server.",
+      ephemeral: true,
+    });
+    return;
+}
 ```
 
-Meanwhile, the command itself didn't have it. Since webhooks are independent objects from channels and guilds, this means that I can extract the webhooks token of almost any server which has the Discohook utils bot (the bot asks for Manage Webhooks by design) from my own server with just having their ID, which is relatively easy to get as it's on the Discord API message object (Just right click on the webhook user -> copy user ID)
+Meanwhile, the command itself didn't have it. Since webhooks are independent objects from channels and guilds, this means that I can extract the webhooks token of almost any server which has the Discohook utils bot (the bot asks for Manage Webhooks by design) from my own server by just having their ID, which is relatively easy to get as it's on the Discord API message object (Just right click on the webhook user -> copy user ID)
 
 https://github.com/user-attachments/assets/af5b5d95-8d0b-4d06-94b1-a793cbf2ab10
 
