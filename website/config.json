@@ -119,6 +119,6 @@
   "siteUrl": "https://hunting.vzon.moe",
   "meta": {
     "siteName": "Vz0n's Discord Bug Hunting",
-    "description": "Security writeups: bugs found across the Discord ecosystem — bots, dashboards and apps."
+    "description": "Bugs that I found across the Discord ecosystem — bots, dashboards, apps and sometimes on Discord itself."
   }
 }
