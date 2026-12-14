@@ -144,7 +144,7 @@ writeFile(
     type: 'website',
     bodyHtml: homeBody,
     embedPayload: discordEmbed({
-      text: `## **[${meta.siteName}](${siteUrl}/)**\n${meta.description}`,
+      text: `## **${meta.siteName}**\n${meta.description}`,
       buttons: [
         { label: 'Read writeups', url: `${siteUrl}/` },
         { label: 'GitHub repo', url: REPO_URL }
@@ -163,7 +163,7 @@ for (const cat of content.categories) {
   const catPath = `/c/${cat.id}/`
   urls.push(catPath)
 
-  const catText = `## **[${cat.name}](${siteUrl}${catPath})**\n${cat.intro}\n\n${cat.writeups.length} writeups`
+  const catText = `## **${cat.name}**\n${cat.intro}\n\n${cat.writeups.length} cases`
   const items = cat.writeups
     .map(
       (w) => `<div class="writeup-item">
@@ -205,7 +205,7 @@ for (const cat of content.categories) {
   for (const w of cat.writeups) {
     const wPath = `${catPath}${w.slug}/`
     urls.push(wPath)
-    const desc = "From Vz0n's bug hunting writeups across the Discord ecosystem."
+    const desc = "From Vz0n's bug hunting writeups across the Discord apps ecosystem."
     const date = isoDate(w.fixedOn)
     const jsonLd = {
       '@context': 'https://schema.org',
@@ -236,7 +236,7 @@ for (const cat of content.categories) {
     <div class="prose">${fixCrossLinks(w.html)}</div>`
 
     const wText =
-      `## **[${w.title}](${siteUrl}${wPath})**\n${w.name}` +
+      `## **${w.title}**\n${w.name}` +
       (w.fixedOn ? ` · fixed on ${w.fixedOn}` : '') +
       `\n\n${desc}`
     writeFile(
@@ -278,7 +278,7 @@ writeFile(
     type: 'website',
     bodyHtml: notFoundBody,
     embedPayload: discordEmbed({
-      text: `## **[${meta.siteName}](${siteUrl}/)**\nThis page doesn't exist — head back home for all writeups.`,
+      text: `## **${meta.siteName}**\nThis page doesn't exist — head back home for all writeups.`,
       buttons: [{ label: 'Go home', url: `${siteUrl}/` }]
     })
   })
