@@ -4,7 +4,7 @@
 
 [Website](https://draftbot.gg) | [Discord](https://discord.gg/3y4HWyFHPX)
 
-DraftBot is a (mainly) multi-purpose french bot with various functions like Dyno and Sapphire.
+DraftBot is a multi-purpose (mainly) french bot with various functions like Dyno and Sapphire.
 
 On most modules where a message is going to be sent, you can preview it:
 

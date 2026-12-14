@@ -46,7 +46,7 @@ And this is sent via `POST` to `/guilds/:guild_id/settings/interactive-reactions
 }
 ```
 
-The backend wasn't checking if the `channel_id` actually belonged to my guild on both endpoints, so I can send the message to anywhere with the ability of pinging `@everyone` if the bot has the default permissions:
+The backend wasn't checking if the `channel_id` actually belonged to my guild on both endpoints, so I can send the message to anywhere with the ability of pinging `@everyone` if the bot had the default permissions:
 
 https://github.com/user-attachments/assets/c81f7577-cb97-40ae-81c1-c6712c4c346a
 

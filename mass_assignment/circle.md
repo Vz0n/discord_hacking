@@ -43,7 +43,7 @@ I edited the `id` parameter to set an ID of another guild... and the command dis
 
 When I saw my custom command list from the other guild, the command was there... and I was able to run it. I tried this with other plugin, and it worked, it was working with **every** plugin available. 
 
-Most of the plugins were disabled, so at least servers that invited the bot without making any configuration are "safe".
+Most of the plugins were disabled, so at least servers that invited the bot without making any configuration were "safe".
 
 Devs quickly fixed it after reporting.
 

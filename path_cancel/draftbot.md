@@ -6,13 +6,11 @@
 
 DraftBot is a (mainly) multi-purpose french bot with various functions like Dyno and Sapphire.
 
-They have a Reaction Roles module:
+I firstly noticed that on several endpoints I was able to manipulate Discord API requests path because there was no validation against snowflakes, but that didn't lead to anything because the server was doing extra validation with the responses. Then I decided to poke at the Reaction Roles module:
 
 ![Reaction roles menu](assets/draftbot1.png)
 
-When you save and edit everything goes as usual, except by the fact that they were not validating if the IDs were actual snowflakes. I could edit the requests path but won't get anything juice because the server does validation with the retrieved object.
-
-But when a reaction role is deleted, this request is sent:
+When a reaction role is deleted, this request is sent:
 
 ```http - Request inspector
 DELETE /dashboard/roles_reactions/:server_id/:message_id?channel_id=:channel_id
@@ -29,9 +27,9 @@ If you put the `#` or `?` in the channel id, you will make everything that follo
 
 `/api/v10/channels/b#/messages/a` OR `/api/v10/channels/b`
 
-This will make the bot delete the channel with id `b`, and can be used to delete anything under the `/channels` API route. And yes, the server won't differentiate if the channels is from the actual guild as it assumes that is valid following that the reaction role message id is valid.
+This will make the bot delete the channel with id `b`, and can be used to delete anything under the `/channels` API route. And yes, the server won't differentiate if the channels is from the actual guild as it assumes that is valid following that the reaction role message id is valid and it exists.
 
-According to the [bot's info](https://www.draftbot.gg/faq) it's using a custom version of discord.js for [microservices](https://microservices.io/), this means that probably there are some proxies behind; had to double url-encode the `#` to get it working:
+According to the [bot's info](https://www.draftbot.gg/faq), it's using a custom version of discord.js for [microservices](https://microservices.io/), this means that probably there are some proxies behind; had to double url-encode the `#` to get it working:
 
 https://github.com/user-attachments/assets/e5bf3498-54e6-440f-a99a-2d68d1d63810
 

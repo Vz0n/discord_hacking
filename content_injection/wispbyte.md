@@ -23,7 +23,7 @@ function parseReturnUrl() {
 }
 ```
 
-Welp, this does not verify if the URL if the same as the origin, and on pseudo-protocols like `javascript:`, the second parameter (the base) has no effect:
+This does not verify if the URL if the same as the origin, and on pseudo-protocols like `javascript:`, the second parameter (the base) has no effect:
 
 ```js - repl
 > let t = new URL("javascript:alert('cock')", "https://wispbyte.com")
@@ -45,7 +45,7 @@ URL {
 }
 ```
 
-The last thing that the site does before issuing the redirect, is adding a query parameter. On this pseudo-protocol, the JS engine just adds it without any questioning:
+The last thing that the site does before issuing the redirect is adding a query parameter. On this pseudo-protocol, the JS engine just adds it without any questioning:
 
 ```js - repl
 > t.searchParams.append("rewardFailed", "1")
@@ -71,6 +71,6 @@ So with a URL like `https://wispbyte.com/client/venatus-reward-demo?return=javas
 
 ![xd](assets/wispbyte2.png)
 
-Seems a bit complicated, but I'm pretty sure that there are people that will fall for it if you tell them that the site is giving a big reward for watching ads under a crafted link.
+Seems a bit complicated to exploit, but I'm sure that there are people that will fall for it if you tell them that the site is giving a big reward for watching ads under a crafted link.
 
 The dev took a while to read my messages, but once he readed them, it fixed the issue quickly.

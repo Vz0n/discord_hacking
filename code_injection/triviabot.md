@@ -96,13 +96,13 @@ void exec(const std::string& cmd, std::vector<std::string> parameters, cmd_resul
 }
 ```
 
-The `popen` standard C function just runs this:
+The `popen(const char *command, const char *type)` standard C function just runs this:
 
 ```bash cli
 /bin/sh -c "$command"
 ```
 
-As this was escaping arguments with the `quoted` C++ function, every double quote was being escaped, just as this:
+As this was escaping arguments with the `std::quoted` standard C++ function, every double quote was being escaped, i.e:
 
 ```bash cli
 /bin/sh -c "$command" "argument\";owo"

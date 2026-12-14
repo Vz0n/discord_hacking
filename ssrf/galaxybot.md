@@ -69,5 +69,7 @@ Now; I focused on searching for internal services, and I noticed that the server
 
 ![ConvertX at some container](assets/galaxybot2.png)
 
-The devs fixed it quickly after I reported it.
+> One thing that I didn't look into, is trying to send requests to the bot's clusters; the dashboard uses them to gather information from the server and make actions like sending messages.  
+
+The devs fixed it real quick after I reported it.
 

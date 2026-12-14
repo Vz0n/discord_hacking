@@ -24,7 +24,7 @@ When I attempted to run a curl against my webserver with this... it worked:
 
 https://github.com/user-attachments/assets/d643df68-0cc8-4407-b7bf-e709ab478d75
 
-> Before somebody screams: The bot is running in a container.
+> The bot is running in a container.
 
 So yeah... pretty scary.
 

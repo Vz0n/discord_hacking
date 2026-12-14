@@ -16,4 +16,4 @@ But when I added a plus sign and another single quote (`1234' + '5`), the reques
 
 And with the `r` the server would throw a `302 Found`, but with any other character, it will throw the same timeout as before. That's a blind SQL injection.
 
-I reported it to the dev, and he said that he was going to fix it later. On this date, I decided to look at it again and indeed, it's fixed.
+I reported it to the dev, and he said that he was going to fix it later. After some time, I decided to look at it again and indeed, it's fixed.

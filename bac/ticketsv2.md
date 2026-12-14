@@ -4,7 +4,7 @@
 
 [Website](https://tickets.bot) | [Discord](https://discord.gg/ticketsbot)
 
-It's another ticket management system, and as I know, is a continuation of another discontinued tickets bot.
+It's another ticket management system, and  is a continuation of another discontinued tickets bot.
 
 On their dashboard, when you create a ticket panel, you have various options to set:
 

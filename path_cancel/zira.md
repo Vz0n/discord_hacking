@@ -1,5 +1,5 @@
 <!-- P4 -->
-## I'll make your server innacessible
+## Cleaning up your invites
 *Fixed on: 14/08/2026*
 
 [Website](https://zira.bot) | [Discord](https://hep.gg/discord)

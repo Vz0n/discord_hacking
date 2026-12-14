@@ -51,9 +51,9 @@ The only thing is that it will be urlencoded, but by the error messages I saw th
 'uwu/owo/../../%23%3F'
 ```
 
-This escapes all chars but `../`. Now, as this is a big bot, it may be using some type of proxy or balancer to contact Discord (avoid rate limits), so the `#` or `?` may get decoded... and that is what probably happened (here I gave myself a role on other server with this):
+This escapes all chars but `../`. Now, as this is a big bot, it may be using some type of proxy or balancer to contact Discord (avoid rate limits), so the `#` or `?` may get decoded. I tested by trying giving myself a role pointing to the `Add Guild Member Role` endpoint... and it worked:
 
-![Pwned](assets/carl2.png)
+![Reaction Role "created" succesfully](assets/carl2.png)
 
 You can send a `PUT` as the bot to any endpoint of the Discord API that does not require a body, these are:
 
@@ -108,22 +108,20 @@ I've found out that on September 5, 2024, someone found a bug on this bot that a
 
 ![REMOVE CARL FROM YOUR SERVER!!!!!!!!!!!!!](assets/carl4.png)
 
-The dev said that it wasn't able to reproduce whatever this guy was reporting to him, *but* the guy also posted this on his X account:
+The dev said that it wasn't able to reproduce whatever this guy was reporting to him, *but* the reporter also posted this on his X account:
 
 ![Arbitrary POST to certain endpoints](assets/carl5.png)
 
-This would mean that he had the idea behind this path elimination bug class before me, because the way to do exactly that is by redirecting the `POST` message create request sent by the Carl dashboard using dot segments... but, there seems to be some nuances and it pops questions:
+This would mean that he found an issue like this one, because the way to do exactly that is by redirecting the `POST` message create request sent by the Carl dashboard using dot segments... but, there seems to be some nuances and it pops questions:
 
 - The Carl devs were lying on the "not reproducible" part? That seems, because if it was exactly the Reaction Roles thing but on the `Utility > Embeds` section it would be easily reproducible.
 
 - The Carl backend should just forward the `embeds` and `content` JSON fields from the Embed creator to the Discord API, and the `Begin Guild Prune`/`Bulk Guild Ban` endpoints requires fields like `user_ids` and `include_roles` to "nuke big servers". If they were also forwading other unknown fields (just as [Wick](/path_cancel/wick.md)), this means arbitrary POST to wherever the fuck you want, not just banning/prunning members. Why he didn't mention this? I don't know.
 
-> Even if we asumme that the last is true, it's still a bit less powerful than this one because it does not allow privilege escalation directly tho. Just annoying and destructive things like creating channels, auto mod rules, banning members, posting messages... etc.
-
-- Why they didn't patch the two bugs showed here at the moment? It's pretty easy to reason that if you can do it with snowflakes, you can also do it with emojis. Both Discord bug hunters (yes, other well known users like Panley audited the bot shortly after the bug was fixed) and the BotLabs people were lazy on this.
+- Why they didn't patch the two bugs showed here at the moment? It's pretty easy to reason that if you can do it with snowflakes, you can also do it with emojis. Both Discord bug hunters (yes, other well known users like Panley audited the bot shortly after the bug was exploited and fixed) and the BotLabs people were lazy on this.
 
 Even if there are no visual proofs, it's still credible. On this bug section there are various medium-big sized bots that also didn't validate snowflakes (Example: [Tickety](/path_cancel/tickety.md))
 
-But anyways, I don't know exactly who was right there. Maybe the guy is saying the truth and the BotLabs guys were lying or maybe the guy did the path elimination but wasn't able to control the request body at all (therefore making it just a [RaidProtect](/path_cancel/raidprotect.md) variant but with control of the message content), which would explain why the devs weren't able to reproduce it. Would like to get more context but I think this guy will never contact me. (and I won't either), so it will just stay as trivia.
+But anyways, I don't know exactly who was right there. Maybe the guy is saying the truth and the BotLabs guys were lying or maybe the guy did the path elimination but wasn't able to control the request body at all (therefore making it just a [RaidProtect](/path_cancel/raidprotect.md) variant but with control of the message content), which would explain why the devs weren't able to reproduce it. Would like to get more context but I don't think I will get it from both parts, so it will just stay as trivia.
 
 

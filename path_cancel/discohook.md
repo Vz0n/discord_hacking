@@ -159,8 +159,8 @@ Didn't work, but with the double URL encoded version (`/api/v1/log/webhooks/$web
 
 ![Getting your messages](assets/discohook2.png)
 
-> Note that all of this is retrieved by the Discohook utils bot.
+> Note that all of this is retrieved by the Discohook Utils bot.
 
-This allows you to dump entire private channel messages, threads, webhooks and see every guild where the bot is in, and if the bot has permissions (that shouldn't have): audit logs.
+This allows you to dump entire private channel messages, threads, webhooks and see every guild where the bot is in. Everything that the bot can view.
 
 The dev took some hours to fix it.

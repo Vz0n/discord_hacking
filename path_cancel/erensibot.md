@@ -30,6 +30,6 @@ So, when using a unicode emoji, the backend was just checking that the first cha
 
 ![Pinned message](assets/erensi2.png)
 
-But at this moment, the module was made in a simple way such that you can only create the reaction but not change it (the server deletes the old reaction and adds the new one). So it was the only thing that I was able to do.
+But at this moment, the module was made in a simple way such that you can only create the reaction but not change it (the server doesn't delete the old reaction and adds the new one). So it was the only thing that I was able to do.
 
 The dev took a day to fix it.

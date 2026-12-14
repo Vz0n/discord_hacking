@@ -1,5 +1,5 @@
 <!-- P1 -->
-## You have raid protection? Well, I'll hack the protection!
+## You have raid protection? Well, I'll raid the protection!
 *Fixed on: 04/01/2025*
 
 [Website](https://wick.bot) | [Discord](https://wick.bot/support)

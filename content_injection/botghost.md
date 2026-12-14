@@ -11,4 +11,4 @@ Their new V2 components builder was processing any HTML tag without sanitization
 
 And the old message builder was removing the dangerous attributes like `onerror` of the tag, but you could still put links like `<a href="javascript:alert(1);">click me</a>` and insert other weird HTML tags.
 
-As the other issues, after the devs received the message it was quickly solved.
+As [the other issues](/cves/botghost.md), after the devs received the message it was quickly solved.

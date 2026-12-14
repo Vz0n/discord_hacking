@@ -8,7 +8,7 @@ Discortics is a multi-purpose bot with several features like automations, levels
 
 ![Portal](assets/discortics1.png)
 
-When you log-in, the OAuth2 implicit grant is used. So when the application is authorized, Discord redirects you with a fresh Bearer token to `https://discortics.com/callback/#access_token=<token>&token_type=Bearer`. This page then issues a `POST` to `https://api.discortics.com/v2/signin` with the following data:
+When you log-in, the OAuth2 implicit grant is used. So when the application is authorized, Discord redirects you with a fresh Bearer token to `https://discortics.com/callback/#access_token=<token>&token_type=Bearer&expires_in=...`. This page then issues a `POST` to `https://api.discortics.com/v2/signin` with the following data:
 
 ```json payload.json
 {
@@ -30,11 +30,11 @@ If the token is valid, the server answers with this:
 }
 ```
 
-A JWT that can be used to interact with the Discortics API is exchanged with the Bearer token provided by Discord. Something that can come into my mind is, does this check if the provided Bearer token was actually issued by the Discortics application? and welp, the endpoint didn't check that.
+A JWT that can be used to interact with the Discortics API is exchanged with the Bearer token provided by Discord. Something that I can ask myself is: does this check if the provided Bearer token was actually issued by the Discortics application? and welp, the endpoint didn't check that.
 
 Since a Bearer token is issued after the OAuth2 code exchange made by an application (or directly if you use the implicit grant, as you saw), this means that any other 3rd party application can issue a JWT for the Discortics API by using their own bearers. The scopes used by the application are `guilds` and `identify`, but by setting the field `skipServers` to `true` I can reduce the required scopes to just `identify`.
 
-Now, I can create a simple website that asks you to authorize my application just to get your public Discord information, mints a Discortics JWT when you authorize it and do things like create a giveaway in one of your servers:
+Now, I can create a simple website that asks you to authorize my application just to get your public Discord information, mints a Discortics JWT when you authorize it and do things like creating a giveaway in one of your servers:
 
 https://github.com/user-attachments/assets/460023a4-6a97-4d6d-b97f-5d72c40e1d95
 

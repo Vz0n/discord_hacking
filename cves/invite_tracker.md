@@ -30,6 +30,6 @@ https://github.com/user-attachments/assets/0979afdc-3f7d-412d-8442-de960efcaf50
 
 Luckily, compared to Noctaly, this one was limited, as it was only receiving metadata from the main website. The rest was apparently isolated from Invite Tracker.
 
-Still, the metadata included browser user agents, IPs, ticket transcript URLs and guild IDs. There were also OAuth2 codes with their state as they were introduced in a query string of a page which then requests the API for the code exchange. Winning the short race against that API request could result in an account takeover.
+But still, the metadata included browser user agents, IPs, ticket transcript URLs and guild IDs. There were also OAuth2 codes with their state as they were introduced in a query string of a page which requests the API for the code exchange, and the analytics script was sending the view event before the API request several times. Winning the short race against that API request could result in an account takeover.
 
 The dev fixed it real quick.

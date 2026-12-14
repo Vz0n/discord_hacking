@@ -48,7 +48,7 @@ uwuowo
 * Connection #0 to host lawlietbot.xyz left intact
 ```
 
-So, what will happen if I upload a HTML file? The CDN is located at `https://lawlietbot.xyz/cdn/<directorio>/`, so getting XSS in here could be harmful as cookies are present.
+So, what will happen if I upload a HTML file? The CDN is located at `https://lawlietbot.xyz/cdn/<directory>/`, so getting XSS in here could be harmful as cookies are present.
 
 While I was trying to upload a HTML page with some malicious content, the Cloudflare WAF popped up:
 

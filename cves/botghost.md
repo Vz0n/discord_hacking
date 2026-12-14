@@ -14,15 +14,15 @@ Playing with it, I found a strange error message that is invoked when you put we
 
 ![silentmatt/expr-eval](assets/botghost2.png)
 
-Searching for vulnerabilities, I saw [CVE-2025-13204](https://huntr.com/bounties/1-npm-expr-eval), a prototype pollution flaw... and by testing the PoC with:
+Searching for vulnerabilities, I saw [CVE-2025-13204](https://huntr.com/bounties/1-npm-expr-eval), a prototype pollution flaw... and by testing the PoC with this expression on the Math block:
 
 ```js
 Object=constructor;a=Object.fromEntries([["owo","123"]]);Object.assign(__proto__, a); var + 1
 ```
 
-The bot didn't answer, but when I tried to use it again:
+The bot didn't answer the interaction, but when I tried to use it again:
 
-![uh oh](assets/botghost3.webp)
+![request.lsid.owo is an unknown field](assets/botghost3.webp)
 
 So it was vulnerable. Then researching more about this vulnerability, I found that there is a way to get RCE by making the function constructor globaly available and then calling it:
 

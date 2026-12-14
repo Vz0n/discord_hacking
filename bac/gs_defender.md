@@ -14,7 +14,7 @@ The dashboard allows admins to create message templates that can be sent by them
 
 When you send one, a `POST` request is made to `/api/proxy/guild/[guild_id]/message-templates/[template_id]/send` which the template data and the target channel. I tried to change the `channelId` to a channel of another guild... but the server didn't allow it. So it's safe and everything is good.
 
-Just joking. I started to inspect the actions things and I noticed that there was one that let's you send messages to a channel using another message template:
+Not really. I started to inspect the actions things and I noticed that there was one that let's you send messages to a channel using another message template:
 
 ![Send to channel](assets/gs_defender3.png)
 
@@ -30,7 +30,7 @@ When you click a button with this action, the bot will send the respective messa
 
 ![Yeah, sure](assets/gs_defender4.jpg)
 
-When I entered a channel ID from my other guild and I triggered the button, the message was sent to the channel without any questions:
+This allowed me to put a channel ID from my other guild, and when I triggered it, the message was sent to the channel without any questions:
 
 https://github.com/user-attachments/assets/659d46e8-162e-49bb-bfda-e67a80690ba8
 
