@@ -23,7 +23,7 @@ function onClick(e) {
         <router-link to="/" class="brand">discord_hacking</router-link>
         <SearchBar />
         <nav>
-          <router-link to="/contact/">Contact</router-link>
+          <router-link to="/contact/">Discord</router-link>
           <a href="https://github.com/Vz0n/discord_hacking" target="_blank" rel="noopener">GitHub</a>
         </nav>
         <ThemeToggle />
