@@ -153,12 +153,44 @@ writeFile(
   })
 )
 
+const contactDesc = 'How to get in touch for questions, reports or feedback about the writeups.'
+const contactInvite = cfg.contact?.discordInvite || content.contact?.discordInvite || ''
+const contactButton = contactInvite
+  ? `<a class="contact-discord" href="${escAttr(contactInvite)}" target="_blank" rel="noopener noreferrer">Join the Discord server</a>`
+  : `<a class="contact-discord" aria-disabled="true">Join the Discord server</a>`
+const contactBody = `
+    <section class="hero">
+      <h1>Contact</h1>
+      <p class="tagline">Questions, feedback or something about a writeup? The best place to reach me is my Discord server.</p>
+    </section>
+    <section class="contact-body">
+      ${contactButton}
+    </section>`
+
+writeFile(
+  'contact/index.html',
+  renderPage({
+    title: `Contact · ${meta.siteName}`,
+    description: contactDesc,
+    path: '/contact/',
+    type: 'website',
+    bodyHtml: contactBody,
+    embedPayload: discordEmbed({
+      text: `## **[Contact](${siteUrl}/contact/)**\n${contactDesc}`,
+      buttons: [
+        ...(contactInvite ? [{ label: 'Join the Discord server', url: contactInvite }] : []),
+        { label: 'Read writeups', url: `${siteUrl}/` }
+      ]
+    })
+  })
+)
+
 const isoDate = (s) => {
   const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s || '')
   return m ? `${m[3]}-${m[2]}-${m[1]}` : null
 }
 
-const urls = ['/']
+const urls = ['/', '/contact/']
 for (const cat of content.categories) {
   const catPath = `/c/${cat.id}/`
   urls.push(catPath)

@@ -22,10 +22,11 @@ function onClick(e) {
       <div class="container header-inner">
         <router-link to="/" class="brand">discord_hacking</router-link>
         <SearchBar />
-        <ThemeToggle />
         <nav>
+          <router-link to="/contact/">Contact</router-link>
           <a href="https://github.com/Vz0n/discord_hacking" target="_blank" rel="noopener">GitHub</a>
         </nav>
+        <ThemeToggle />
       </div>
     </header>
     <main class="container">

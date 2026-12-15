@@ -85,6 +85,7 @@ let summaries = {}
 let names = {}
 let titles = {}
 let categoryNames = {}
+let contact = {}
 let metaCfg = { siteName: "Vz0n's Discord Bug Hunting", description: 'Security writeups: bugs found across the Discord ecosystem — bots, dashboards and apps.' }
 try {
   const cfg = JSON.parse(fs.readFileSync(path.join(siteDir, 'config.json'), 'utf8'))
@@ -92,6 +93,7 @@ try {
   names = cfg.names || {}
   titles = cfg.titles || {}
   categoryNames = cfg.categoryNames || {}
+  contact = cfg.contact || {}
   if (cfg.meta) metaCfg = cfg.meta
 } catch (e) {
   warn(`could not load config.json: ${String(e).slice(0, 100)}`)
@@ -349,6 +351,7 @@ const catData = categories.map((cat) => {
 const data = {
   generatedAt: new Date().toISOString(),
   meta: metaCfg,
+  contact: { discordInvite: contact.discordInvite || '' },
   stats: { categories: categories.length, writeups: totalWriteups },
   categories: catData
 }

@@ -118,6 +118,7 @@ a:hover {
   height: 34px;
   padding: 0;
   flex-shrink: 0;
+  margin-left: 12px;
   background: var(--bg-2);
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -678,6 +679,41 @@ main.container {
 
 .nf-link:hover {
   color: var(--accent-text);
+}
+
+/* --- contact --- */
+
+.contact-body {
+  display: flex;
+  justify-content: center;
+  padding: 32px 0;
+}
+
+.contact-discord {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+.contact-discord:hover {
+  filter: brightness(1.15);
+  text-decoration: none;
+}
+
+.contact-discord[aria-disabled='true'] {
+  background: var(--bg-3);
+  color: var(--muted);
+  cursor: not-allowed;
+  filter: none;
 }
 
 .site-footer {

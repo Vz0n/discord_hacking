@@ -1,5 +1,5 @@
 {
-  "_comment": "summaries: category -> home-card text; categoryNames: category -> display name shown everywhere (home cards, category page titles, back links, Discord embeds), defaults to the id with underscores as spaces; names: slug -> display name; titles: category/slug -> fallback title when the md has no \"## \" title; iconOverrides: slug -> icon URL (fetch skips web sources for these slugs). Videos: no config — <slug>N.* video files (e.g. koya4.mp4) in the category assets/ are sorted naturally and wired to the writeup's GitHub user-attachments embeds in document order. siteUrl: custom domain base (e.g. https://example.com) — enables canonical URLs, og:url and sitemap.xml when set. meta: siteName = suffix for page titles / embed headings; description = home meta description (SEO only, not visible).",
+  "_comment": "summaries: category -> home-card text; categoryNames: category -> display name shown everywhere (home cards, category page titles, back links, Discord embeds), defaults to the id with underscores as spaces; names: slug -> display name; titles: category/slug -> fallback title when the md has no \"## \" title; iconOverrides: slug -> icon URL (fetch skips web sources for these slugs). contact: discordInvite = Discord server invite URL shown on the /contact page (empty = disabled button). Videos: no config — <slug>N.* video files (e.g. koya4.mp4) in the category assets/ are sorted naturally and wired to the writeup's GitHub user-attachments embeds in document order. siteUrl: custom domain base (e.g. https://example.com) — enables canonical URLs, og:url and sitemap.xml when set. meta: siteName = suffix for page titles / embed headings; description = home meta description (SEO only, not visible).",
   "summaries": {
     "account_takeover": "Bugs that let an attacker take over someone's account — sometimes with nothing more than a clicked link.",
     "bac": "Apps that fail to check you're allowed to touch a resource, like sending messages to channels you can't write to from the dashboard.",
@@ -116,6 +116,9 @@
     "nekotina": "https://cdn.discordapp.com/avatars/429457053791158281/a_325d1b2c7f4406988f726aa271a610ee.gif",
     "galaxybot": "https://cdn.discordapp.com/avatars/697498867754729482/a_2d3a9f2ea56624622d7a59f10e8fcc49.gif?size=128",
     "discohook": "https://cdn.discordapp.com/avatars/792842038332358656/da056550fd65a4d7e4636cb1707ca801.png?size=4096"
+  },
+  "contact": {
+    "discordInvite": "https://discord.gg/p9SEhF5ru9"
   },
   "siteUrl": "https://hunting.vzon.moe",
   "meta": {
